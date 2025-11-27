@@ -1,0 +1,96 @@
+# OLX Brazil Property Scraper Configuration
+# ==========================================
+
+scraper:
+  # Run browser without visible window (set to false for debugging)
+  headless: false
+
+  # Default timeout for page operations (milliseconds)
+  timeout: 30000
+
+  # Custom user agent (optional - leave empty for default)
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+  # Starting URL - set your target location/category here
+  # The area (last path segment) can be changed via --area CLI argument
+  # Example: python main.py --area "floresta" will change santa-teresa to floresta
+  start_url: "https://www.olx.com.br/imoveis/aluguel/mobiliado/estado-mg/belo-horizonte-e-regiao/zona-leste/santa-teresa?pe=3200&ret=1020&ret=1040&rts=300&rts=301&rts=302&rts=303&rts=306"
+
+  # Maximum number of pages to scrape
+  max_pages: 5
+
+  # Maximum number of individual ads to scrape
+  max_ads: 3
+
+  # Delay between page navigations (seconds) - be respectful
+  delay_between_pages: 3.0
+
+  # Delay between individual ad visits (seconds)
+  delay_between_ads: 4.0
+
+  # Whether to visit each ad page for full details
+  extract_full_details: true
+
+# Filter configuration
+# ====================
+filters:
+  # Property types to include
+  tipo_imovel:
+    - "Apartamentos"
+    - "Casas"
+
+  # Property subtypes (optional)
+  subtipo_imovel: []
+
+  # Price range (rental or sale price)
+  preco_min: null
+  preco_max: 3200
+
+  # Condo fee range
+  condominio_min: null
+  condominio_max: null
+
+  # IPTU (property tax) range
+  iptu_min: null
+  iptu_max: null
+
+  # Number of bedrooms (select multiple)
+  quartos:
+    - 1
+    - 2
+    - 3
+
+  # Number of bathrooms
+  banheiros: []
+
+  # Parking spaces
+  vagas: []
+
+  # Area range (m²)
+  area_min: null
+  area_max: null
+
+  # Property details/amenities
+  detalhes_imovel:
+    - "Mobiliado"
+
+  # Condo amenities
+  detalhes_condominio: []
+
+  # Advertiser type: "Ambos", "Particular", "Profissional"
+  tipo_anunciante: null
+
+  # Sort order: "Mais Relevantes", "Mais Recentes", "Menor Preço", "Maior Preço"
+  ordenar_por: "Mais Recentes"
+
+# Output configuration
+# ====================
+output:
+  # Output format: "json" or "csv"
+  format: json
+
+  # Output directory (relative to project root)
+  directory: ./output
+
+  # Filename pattern (placeholders: {location}, {timestamp})
+  filename_pattern: "olx_{location}_{timestamp}"

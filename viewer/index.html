@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLX Imóveis Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🏠 OLX Imóveis Viewer</h1>
+            <div class="controls">
+                <button id="darkModeToggle" class="toggle-btn" aria-label="Toggle dark mode">
+                    <span class="icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="file-loader">
+            <label for="fileInput" class="file-label">
+                <span>📁 Carregar arquivo JSON</span>
+                <input type="file" id="fileInput" accept=".json" />
+            </label>
+            <div id="fileInfo" class="file-info"></div>
+        </section>
+
+        <section id="metadata" class="metadata hidden"></section>
+
+        <section id="filterPanel" class="filter-panel hidden">
+            <div class="filter-header">
+                <h2>🔍 Filtros</h2>
+                <button id="toggleFilters" class="toggle-filters-btn" aria-label="Toggle filters">
+                    <span class="toggle-icon">▼</span>
+                </button>
+            </div>
+            <div id="filterContent" class="filter-content">
+                <div class="filter-grid">
+                    <!-- Price Filters -->
+                    <div class="filter-group">
+                        <label class="filter-label">💰 Preço Total (R$/mês)</label>
+                        <div class="range-inputs">
+                            <input type="number" id="priceMin" class="filter-input" placeholder="Min" min="0">
+                            <span>-</span>
+                            <input type="number" id="priceMax" class="filter-input" placeholder="Max" min="0">
+                        </div>
+                    </div>
+
+                    <!-- Property Specs -->
+                    <div class="filter-group">
+                        <label class="filter-label">🛏️ Quartos</label>
+                        <div class="range-inputs">
+                            <input type="number" id="bedroomsMin" class="filter-input" placeholder="Min" min="0">
+                            <span>-</span>
+                            <input type="number" id="bedroomsMax" class="filter-input" placeholder="Max" min="0">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">🚿 Banheiros</label>
+                        <div class="range-inputs">
+                            <input type="number" id="bathroomsMin" class="filter-input" placeholder="Min" min="0">
+                            <span>-</span>
+                            <input type="number" id="bathroomsMax" class="filter-input" placeholder="Max" min="0">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">🚗 Vagas</label>
+                        <div class="range-inputs">
+                            <input type="number" id="garagesMin" class="filter-input" placeholder="Min" min="0">
+                            <span>-</span>
+                            <input type="number" id="garagesMax" class="filter-input" placeholder="Max" min="0">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">📏 Área (m²)</label>
+                        <div class="range-inputs">
+                            <input type="number" id="areaMin" class="filter-input" placeholder="Min" min="0">
+                            <span>-</span>
+                            <input type="number" id="areaMax" class="filter-input" placeholder="Max" min="0">
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="filter-group">
+                        <label class="filter-label">📍 Bairro</label>
+                        <select id="neighborhoodFilter" class="filter-select" multiple></select>
+                    </div>
+
+                    <!-- Property Features -->
+                    <div class="filter-group full-width">
+                        <label class="filter-label">🏠 Características do Imóvel</label>
+                        <div id="propertyFeaturesFilter" class="checkbox-group"></div>
+                    </div>
+
+                    <!-- Condo Features -->
+                    <div class="filter-group full-width">
+                        <label class="filter-label">🏢 Características do Condomínio</label>
+                        <div id="condoFeaturesFilter" class="checkbox-group"></div>
+                    </div>
+                </div>
+
+                <div class="filter-actions">
+                    <button id="clearFilters" class="clear-btn">🗑️ Limpar Filtros</button>
+                    <div id="resultsCount" class="results-count"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="adsContainer" class="ads-container"></section>
+
+        <div id="emptyState" class="empty-state">
+            <div class="empty-icon">📂</div>
+            <p>Selecione um arquivo JSON para visualizar os anúncios</p>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
